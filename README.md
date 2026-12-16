@@ -34,10 +34,10 @@ re-implement them.
   quits Emacs and `s-w` deletes the frame. Both were too easy to hit, so
   they are unbound. `s-Z` redoes, next to `s-z` undo. `M-s-<left>` and
   `M-s-<right>` go to the previous and next buffer.
-- **windmove under `C-x w`, with repeat.** `C-x w <arrow>` selects the
-  window in that direction, `C-x w S-<arrow>` swaps buffers with it. Then
-  keep tapping arrows, with or without Shift, to go on: one prefix for
-  the whole trip.
+- **windmove under `C-x w`, with repeat.** `C-x w <arrow>` swaps buffers
+  with the window in that direction, `C-x w S-<arrow>` selects that
+  window. Then keep tapping arrows, with or without Shift, to go on: one
+  prefix for the whole trip.
 - **Text scale with repeat.** `C-c -` and `C-c =` make the text smaller
   and larger. Then keep tapping `-` or `=`.
 - **repeat-mode is on.** The package turns it on when it loads, since the
@@ -90,6 +90,7 @@ alone. Keep the ones you want:
   (setopt ns-command-modifier 'super)
   ```
 
+- `ns-option-modifier` is not set: Option stays Meta, the default.
 - `mouse-wheel-scroll-amount`: an ordinary mouse wheel scrolls one line
   per notch, with Shift too. This value also drops Emacs's default
   Control+wheel zoom from the list.
@@ -127,8 +128,8 @@ Other keys from this package:
 
 | Key | Command |
 |---|---|
-| `C-x w <arrow>` | windmove: select the window in that direction (arrows repeat) |
-| `C-x w S-<arrow>` | windmove: swap buffers with the window in that direction (arrows repeat) |
+| `C-x w <arrow>` | windmove: swap buffers with the window in that direction (arrows repeat) |
+| `C-x w S-<arrow>` | windmove: select the window in that direction (arrows repeat) |
 | `C-c -` / `C-c =` | text-scale-decrease / text-scale-increase (`-` and `=` repeat) |
 | `C-x <down>` | bury-buffer |
 | `C-<wheel-up>` / `C-<wheel-down>` | unbound |
@@ -148,14 +149,6 @@ and `text-scale-increase` wherever you bind them, not only on `C-c -` and
 
 If your config replaces the whole `C-c` prefix with a map of your own
 after this package loads, bind `-` and `=` in that map too.
-
-## Left to your own config
-
-- `ns-command-modifier`: it is your keyboard, so the package does not
-  change modifiers. `ns-option-modifier` too, if you want Option to be
-  something other than Meta.
-- `mouse-wheel-scroll-amount`, `scroll-conservatively` and other scrolling
-  options. [Install](#install) shows my values.
 
 ## Tests
 

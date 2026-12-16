@@ -36,12 +36,15 @@
   (should (null (keymap-lookup nil "C-<wheel-down>"))))
 
 (ert-deftest gm/bagatelle-macos-test/windmove-under-C-x-w ()
-  (should (eq (keymap-lookup nil "C-x w <left>") #'windmove-left))
-  (should (eq (keymap-lookup nil "C-x w <right>") #'windmove-right))
-  (should (eq (keymap-lookup nil "C-x w <up>") #'windmove-up))
-  (should (eq (keymap-lookup nil "C-x w <down>") #'windmove-down))
-  (should (eq (keymap-lookup nil "C-x w S-<left>") #'windmove-swap-states-left))
-  (should (eq (keymap-lookup nil "C-x w S-<down>") #'windmove-swap-states-down)))
+  "Arrows swap buffers, Shift-arrows select the window."
+  (should (eq (keymap-lookup nil "C-x w <left>") #'windmove-swap-states-left))
+  (should (eq (keymap-lookup nil "C-x w <right>") #'windmove-swap-states-right))
+  (should (eq (keymap-lookup nil "C-x w <up>") #'windmove-swap-states-up))
+  (should (eq (keymap-lookup nil "C-x w <down>") #'windmove-swap-states-down))
+  (should (eq (keymap-lookup nil "C-x w S-<left>") #'windmove-left))
+  (should (eq (keymap-lookup nil "C-x w S-<right>") #'windmove-right))
+  (should (eq (keymap-lookup nil "C-x w S-<up>") #'windmove-up))
+  (should (eq (keymap-lookup nil "C-x w S-<down>") #'windmove-down)))
 
 (ert-deftest gm/bagatelle-macos-test/emacs-own-C-x-w-keys-kept ()
   "Adding the arrows leaves Emacs's own C-x w keys alone."

@@ -30,8 +30,8 @@
 ;;   s-Z runs `undo-redo'; s-q and s-w are unbound (quit Emacs and
 ;;   delete-frame were too easy to hit); M-s-<left> / M-s-<right> go to
 ;;   the previous / next buffer.
-;; - C-x w <arrow> selects the window in that direction and
-;;   C-x w S-<arrow> swaps buffers with it (windmove).  Keep tapping
+;; - C-x w <arrow> swaps buffers with the window in that direction and
+;;   C-x w S-<arrow> selects that window (windmove).  Keep tapping
 ;;   arrows to go on.
 ;; - C-c - and C-c = make the text smaller and larger.  Keep tapping
 ;;   - or = to scale further.
@@ -70,19 +70,19 @@ Without it, each step would need the full C-c prefix."
   "=" #'text-scale-increase)
 
 (defvar-keymap gm/bagatelle-macos-windmove-map
-  :doc "After C-x w <arrow>, tapping an arrow alone moves on to the next window.
-<arrow> selects the window in that direction, S-<arrow> swaps buffers
-with it.  The keys are copied under C-x w, so crossing several windows
-takes one prefix, not one per step."
+  :doc "After C-x w <arrow> or C-x w S-<arrow>, tapping arrows goes on.
+<arrow> swaps buffers with the window in that direction, S-<arrow>
+selects that window.  The keys are copied under C-x w, so crossing
+several windows takes one prefix, not one per step."
   :repeat t
-  "<left>" #'windmove-left
-  "<right>" #'windmove-right
-  "<up>" #'windmove-up
-  "<down>" #'windmove-down
-  "S-<left>" #'windmove-swap-states-left
-  "S-<right>" #'windmove-swap-states-right
-  "S-<up>" #'windmove-swap-states-up
-  "S-<down>" #'windmove-swap-states-down)
+  "<left>" #'windmove-swap-states-left
+  "<right>" #'windmove-swap-states-right
+  "<up>" #'windmove-swap-states-up
+  "<down>" #'windmove-swap-states-down
+  "S-<left>" #'windmove-left
+  "S-<right>" #'windmove-right
+  "S-<up>" #'windmove-up
+  "S-<down>" #'windmove-down)
 
 (defun gm/bagatelle-macos--bind-windmove-under-C-x-w ()
   "Make C-x w <arrow> and C-x w S-<arrow> run the windmove commands.
