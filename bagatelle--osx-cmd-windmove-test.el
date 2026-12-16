@@ -1,4 +1,4 @@
-;;; bagatelle-macos-test.el --- Tests for bagatelle-macos -*- lexical-binding: t; -*-
+;;; bagatelle--osx-cmd-windmove-test.el --- Tests for bagatelle--osx-cmd-windmove -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2026 Guillaume Marceau
 
@@ -18,12 +18,12 @@
 ;;; Commentary:
 
 ;; Run with:
-;;   emacs -Q --batch -L . -l bagatelle-macos-test.el -f ert-run-tests-batch-and-exit
+;;   emacs -Q --batch -L . -l bagatelle--osx-cmd-windmove-test.el -f ert-run-tests-batch-and-exit
 
 ;;; Code:
 
 (require 'ert)
-(require 'bagatelle-macos)
+(require 'bagatelle--osx-cmd-windmove)
 
 (ert-deftest gm/bagatelle-macos-test/global-keys ()
   (should (eq (keymap-lookup nil "s-Z") #'undo-redo))
@@ -57,10 +57,18 @@
     (should (eq (get command 'repeat-map)
                 'gm/bagatelle-macos-text-scale-repeat-map))))
 
+(ert-deftest gm/bagatelle-macos-test/text-scale-keys ()
+  (should (eq (keymap-lookup nil "C-c -") #'text-scale-decrease))
+  (should (eq (keymap-lookup nil "C-c =") #'text-scale-increase)))
+
+(ert-deftest gm/bagatelle-macos-test/repeat-mode-on ()
+  "The repeat maps need `repeat-mode', so loading turns it on."
+  (should repeat-mode))
+
 (ert-deftest gm/bagatelle-macos-test/trackpad-scrolling ()
   (should (null mouse-wheel-progressive-speed))
   (should pixel-scroll-precision-mode))
 
-(provide 'bagatelle-macos-test)
+(provide 'bagatelle--osx-cmd-windmove-test)
 
-;;; bagatelle-macos-test.el ends here
+;;; bagatelle--osx-cmd-windmove-test.el ends here
