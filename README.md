@@ -73,6 +73,9 @@ This is my own setup:
   :custom
   (ns-command-modifier 'super)
   (mouse-wheel-scroll-amount '(1 ((shift) . 1)))
+  ;; Scroll a line at a time.  Leave scroll-margin at 0: a margin fights
+  ;; pixel-scroll-precision-mode and snaps the window back during slow
+  ;; scrolls.
   (scroll-conservatively 101))
 ```
 
